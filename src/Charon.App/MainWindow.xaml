@@ -317,18 +317,25 @@
                                   Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}" />
                         </ToggleButton>
 
-                        <!-- Settings -->
+                        <!-- Settings (Modern Minimalist Gear Icon) -->
                         <Button Style="{StaticResource FlatIconButton}"
                                 Margin="2,0,0,0"
                                 ToolTip="设置"
                                 Click="OnOpenSettingsClick">
-                            <Path Data="M8,5.2 A2.8,2.8 0 1 0 8,10.8 A2.8,2.8 0 1 0 8,5.2 Z M8,1.5 L8,3.2 M8,12.8 L8,14.5 M1.5,8 L3.2,8 M12.8,8 L14.5,8 M3.4,3.4 L4.6,4.6 M11.4,11.4 L12.6,12.6 M12.6,3.4 L11.4,4.6 M4.6,11.4 L3.4,12.6"
-                                  Width="13.5" Height="13.5"
-                                  Stretch="Uniform"
-                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  StrokeThickness="1.35"
-                                  StrokeStartLineCap="Round"
-                                  StrokeEndLineCap="Round" />
+                            <Viewbox Width="14" Height="14">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="M 12.22,2 h -0.44 a 2,2 0 0 0 -2,2 v 0.18 a 2,2 0 0 1 -1,1.73 l -0.43,0.25 a 2,2 0 0 1 -2,0 l -0.15,-0.08 a 2,2 0 0 0 -2.73,0.73 l -0.22,0.38 a 2,2 0 0 0 0.73,2.73 l 0.15,0.1 a 2,2 0 0 1 1,1.72 v 0.51 a 2,2 0 0 1 -1,1.74 l -0.15,0.09 a 2,2 0 0 0 -0.73,2.73 l 0.22,0.38 a 2,2 0 0 0 2.73,0.73 l 0.15,-0.08 a 2,2 0 0 1 2,0 l 0.43,0.25 a 2,2 0 0 1 1,1.73 V 20 a 2,2 0 0 0 2,2 h 0.44 a 2,2 0 0 0 2,-2 v -0.18 a 2,2 0 0 1 1,-1.73 l 0.43,-0.25 a 2,2 0 0 1 2,0 l 0.15,0.08 a 2,2 0 0 0 2.73,-0.73 l 0.22,-0.39 a 2,2 0 0 0 -0.73,-2.73 l -0.15,-0.08 a 2,2 0 0 1 -1,-1.74 v -0.5 a 2,2 0 0 1 1,-1.74 l 0.15,-0.09 a 2,2 0 0 0 0.73,-2.73 l -0.22,-0.38 a 2,2 0 0 0 -2.73,-0.73 l -0.15,0.08 a 2,2 0 0 1 -2,0 l -0.43,-0.25 a 2,2 0 0 1 -1,-1.73 V 4 a 2,2 0 0 0 -2,-2 Z"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.8"
+                                          StrokeLineJoin="Round"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round" />
+                                    <Ellipse Width="6" Height="6"
+                                             Canvas.Left="9" Canvas.Top="9"
+                                             Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                             StrokeThickness="1.8" />
+                                </Canvas>
+                            </Viewbox>
                         </Button>
 
                         <!-- Collapse to Floating Orb -->
