@@ -1,7 +1,8 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
+using System.Windows.Interop;
+using Charon.App.Services;
 using Charon.Core.Models;
 using Microsoft.Win32;
 
@@ -11,6 +12,8 @@ public partial class SettingsWindow : Window
 {
     private uint _capturedModifiers;
     private uint _capturedVk;
+    private bool _isClosingAnimated;
+    private bool _allowClose;
 
     public string ResultStorageRoot { get; private set; }
     public int ResultLargeFileThresholdMb { get; private set; }
@@ -37,17 +40,19 @@ public partial class SettingsWindow : Window
         AutoStartCheck.IsChecked = isAutoStartEnabled;
         AutoRemoveCheck.IsChecked = currentSettings.AutoRemoveAfterDragOut;
 
-        Loaded += (_, _) =>
+        Loaded += (_, _) => WindowAnimationHelper.AnimateDialogOpen(
+            DialogFrame, DialogScale, DialogTranslate, durationMs: 170, startScale: 0.94, startOffsetY: 10);
+
+        PreviewKeyDown += (_, e) =>
         {
-            var dur = TimeSpan.FromMilliseconds(150);
-            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            DialogFrame.Opacity = 0;
-            DialogScale.ScaleX = 0.95;
-            DialogScale.ScaleY = 0.95;
-            DialogFrame.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, dur) { EasingFunction = ease });
-            DialogScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.95, 1, dur) { EasingFunction = ease });
-            DialogScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.95, 1, dur) { EasingFunction = ease });
+            if (e.Key == Key.Escape && !HotkeyBox.IsKeyboardFocusWithin)
+            {
+                e.Handled = true;
+                CloseWithAnimation(false);
+            }
         };
+
+        Closing += OnSettingsClosing;
     }
 
     private void OnHeaderDrag(object sender, MouseButtonEventArgs e)
@@ -136,13 +141,31 @@ public partial class SettingsWindow : Window
         ResultAutoStart = AutoStartCheck.IsChecked == true;
         ResultAutoRemoveAfterDragOut = AutoRemoveCheck.IsChecked == true;
 
-        DialogResult = true;
-        Close();
+        CloseWithAnimation(true);
     }
 
-    private void OnCancelClick(object sender, RoutedEventArgs e)
+    private void OnCancelClick(object sender, RoutedEventArgs e) => CloseWithAnimation(false);
+
+    private void OnSettingsClosing(object? sender, CancelEventArgs e)
     {
-        DialogResult = false;
-        Close();
+        if (_allowClose) return;
+        e.Cancel = true;
+        CloseWithAnimation(false);
+    }
+
+    private async void CloseWithAnimation(bool result)
+    {
+        if (_isClosingAnimated) return;
+        _isClosingAnimated = true;
+        IsHitTestVisible = false;
+
+        await WindowAnimationHelper.AnimateDialogCloseAsync(
+            DialogFrame, DialogScale, DialogTranslate, durationMs: 130, endScale: 0.94, endOffsetY: 8);
+
+        _allowClose = true;
+        if (ComponentDispatcher.IsThreadModal)
+            DialogResult = result;
+        else
+            Close();
     }
 }

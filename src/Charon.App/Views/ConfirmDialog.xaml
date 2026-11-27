@@ -10,11 +10,21 @@
         SizeToContent="Height"
         Width="324"
         WindowStartupLocation="CenterOwner">
-    <Border Background="{StaticResource BgSurfaceBrush}"
+    <Border x:Name="DialogFrame"
+            Background="{StaticResource BgSurfaceBrush}"
             BorderBrush="{StaticResource WindowGoldRimBrush}"
             BorderThickness="1.25"
             CornerRadius="12"
-            Padding="20,18">
+            Padding="20,18"
+            Opacity="0"
+            RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform x:Name="DialogScale" ScaleX="0.93" ScaleY="0.93" />
+                <TranslateTransform x:Name="DialogTranslate" Y="8" />
+            </TransformGroup>
+        </Border.RenderTransform>
+
         <StackPanel>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
                 <Ellipse Width="6" Height="6" Fill="{StaticResource AccentGoldBrush}" Margin="0,0,8,0" />
@@ -40,7 +50,6 @@
                         Style="{StaticResource FlatButton}"
                         MinWidth="70"
                         Margin="0,0,8,0"
-                        IsCancel="True"
                         Click="OnCancelClick" />
                 <Button Content="确认删除"
                         MinWidth="80"
@@ -53,7 +62,6 @@
                         FontFamily="{StaticResource UiFont}"
                         FontSize="12"
                         Cursor="Hand"
-                        IsDefault="True"
                         Click="OnConfirmClick">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">

@@ -483,7 +483,7 @@
         </Setter>
     </Style>
 
-    <!-- Rounded Dark Flat ContextMenu & MenuItem -->
+    <!-- Rounded Dark Flat ContextMenu & MenuItem with Smooth Open Motion -->
     <Style TargetType="ContextMenu">
         <Setter Property="Background" Value="#15171F" />
         <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
@@ -493,13 +493,47 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ContextMenu">
-                    <Border Background="{TemplateBinding Background}"
+                    <Border x:Name="MenuFrame"
+                            Background="{TemplateBinding Background}"
                             BorderBrush="{StaticResource WindowGoldRimBrush}"
                             BorderThickness="1"
                             CornerRadius="9"
-                            Padding="{TemplateBinding Padding}">
+                            Padding="{TemplateBinding Padding}"
+                            RenderTransformOrigin="0.5,0.1">
+                        <Border.RenderTransform>
+                            <ScaleTransform x:Name="MenuScale" ScaleX="1" ScaleY="1" />
+                        </Border.RenderTransform>
                         <StackPanel IsItemsHost="True" />
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <EventTrigger RoutedEvent="ContextMenu.Opened">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="MenuFrame"
+                                                     Storyboard.TargetProperty="Opacity"
+                                                     From="0" To="1" Duration="0:0:0.125">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="MenuScale"
+                                                     Storyboard.TargetProperty="ScaleX"
+                                                     From="0.95" To="1" Duration="0:0:0.125">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="MenuScale"
+                                                     Storyboard.TargetProperty="ScaleY"
+                                                     From="0.95" To="1" Duration="0:0:0.125">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

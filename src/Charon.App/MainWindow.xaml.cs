@@ -230,7 +230,7 @@ public partial class MainWindow : Window
 
         if (isDragReveal)
         {
-            DropOverlay.Visibility = Visibility.Visible;
+            WindowAnimationHelper.AnimateOverlayShow(DropOverlay, 110);
         }
         else if (focusWindow)
         {
@@ -420,7 +420,7 @@ public partial class MainWindow : Window
             System.Windows.Forms.Control.MouseButtons == System.Windows.Forms.MouseButtons.None)
         {
             _isDraggingIn = false;
-            DropOverlay.Visibility = Visibility.Collapsed;
+            WindowAnimationHelper.AnimateOverlayHide(DropOverlay, 105);
         }
 
         if (!CanAutoCollapseNow())
@@ -516,7 +516,7 @@ public partial class MainWindow : Window
         if (CanAcceptDrop(e.Data))
         {
             _isDraggingIn = true;
-            DropOverlay.Visibility = Visibility.Visible;
+            WindowAnimationHelper.AnimateOverlayShow(DropOverlay, 110);
             e.Effects = DragDropEffects.Copy;
         }
         else
@@ -539,7 +539,8 @@ public partial class MainWindow : Window
         if (CanAcceptDrop(e.Data))
         {
             _isDraggingIn = true;
-            DropOverlay.Visibility = Visibility.Visible;
+            if (DropOverlay.Visibility != Visibility.Visible)
+                WindowAnimationHelper.AnimateOverlayShow(DropOverlay, 110);
             e.Effects = DragDropEffects.Copy;
         }
         else
@@ -559,13 +560,13 @@ public partial class MainWindow : Window
         }
 
         _isDraggingIn = false;
-        DropOverlay.Visibility = Visibility.Collapsed;
+        WindowAnimationHelper.AnimateOverlayHide(DropOverlay, 105);
     }
 
     private async void OnWindowDrop(object sender, DragEventArgs e)
     {
         _isDraggingIn = false;
-        DropOverlay.Visibility = Visibility.Collapsed;
+        WindowAnimationHelper.AnimateOverlayHide(DropOverlay, 105);
 
         if (_isDraggingOut)
         {
@@ -1033,9 +1034,22 @@ public partial class MainWindow : Window
 
     private bool _isCleanedUp;
 
-    private void ExitApplication()
+    private async void ExitApplication()
     {
+        if (_isExiting) return;
         _isExiting = true;
+        _autoCollapseTimer.Stop();
+
+        if (!_isCollapsed && IsVisible)
+        {
+            await WindowAnimationHelper.AnimateDialogCloseAsync(
+                MainWindowFrame, PanelScale, PanelTranslate, durationMs: 130, endScale: 0.94, endOffsetY: 8);
+        }
+        else if (_floatingOrb.IsVisible)
+        {
+            await _floatingOrb.HideOrbAnimatedAsync();
+        }
+
         CleanupResources();
         Application.Current?.Shutdown();
     }

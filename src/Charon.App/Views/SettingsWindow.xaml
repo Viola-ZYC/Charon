@@ -15,9 +15,13 @@
             BorderBrush="{StaticResource WindowGoldRimBrush}"
             BorderThickness="1.25"
             CornerRadius="12"
+            Opacity="0"
             RenderTransformOrigin="0.5,0.5">
         <Border.RenderTransform>
-            <ScaleTransform x:Name="DialogScale" ScaleX="1" ScaleY="1" />
+            <TransformGroup>
+                <ScaleTransform x:Name="DialogScale" ScaleX="0.94" ScaleY="0.94" />
+                <TranslateTransform x:Name="DialogTranslate" Y="10" />
+            </TransformGroup>
         </Border.RenderTransform>
         <StackPanel>
             <!-- Header -->
@@ -160,12 +164,10 @@
                             Style="{StaticResource FlatButton}"
                             MinWidth="72"
                             Margin="0,0,8,0"
-                            IsCancel="True"
                             Click="OnCancelClick" />
                     <Button Content="保存设置"
                             Style="{StaticResource FlatAccentButton}"
                             MinWidth="86"
-                            IsDefault="True"
                             Click="OnSaveClick" />
                 </StackPanel>
             </StackPanel>

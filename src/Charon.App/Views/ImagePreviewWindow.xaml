@@ -19,10 +19,19 @@
                       CornerRadius="12" />
     </WindowChrome.WindowChrome>
 
-    <Border Background="{StaticResource BgWindowBrush}"
+    <Border x:Name="PreviewFrame"
+            Background="{StaticResource BgWindowBrush}"
             BorderBrush="{StaticResource WindowGoldRimBrush}"
             BorderThickness="1.25"
-            CornerRadius="12">
+            CornerRadius="12"
+            Opacity="0"
+            RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform x:Name="PreviewScale" ScaleX="0.93" ScaleY="0.93" />
+                <TranslateTransform x:Name="PreviewTranslate" Y="10" />
+            </TransformGroup>
+        </Border.RenderTransform>
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="46" />
